@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentCraft - 从零开始构建智能体</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>🤖 AgentCraft</h1>
+      <button class="btn-icon" onclick="toggleSidebar()">✕</button>
+    </div>
+    <div class="progress-section">
+      <div class="progress-label"><span>学习进度</span><span id="progressText">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div class="chapter-list" id="chapterList"></div>
+  </aside>
+  <main class="main-content">
+    <div class="content-header">
+      <h2 id="lessonTitle">加载中...</h2>
+      <div class="content-actions">
+        <button class="btn" onclick="toggleComplete()" id="completeBtn">○ 标记完成</button>
+        <button class="btn" onclick="toggleEditor()">💻 练习</button>
+      </div>
+    </div>
+    <div class="content-body" id="contentBody"></div>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" onclick="navigateLesson(-1)">← 上一课</button>
+      <button class="nav-btn primary" id="nextBtn" onclick="navigateLesson(1)">下一课 →</button>
+    </div>
+  </main>
+  <aside class="editor-panel" id="editorPanel">
+    <div class="editor-tabs">
+      <div class="editor-tab active" onclick="switchTab('exercise')">💻 代码练习</div>
+      <div class="editor-tab" onclick="switchTab('notes')">📝 笔记</div>
+    </div>
+    <div id="exerciseTab" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="exercise-header">
+        <div class="exercise-title" id="exerciseTitle">练习题</div>
+        <div class="exercise-desc" id="exerciseDesc"></div>
+        <div class="exercise-actions">
+          <button class="btn btn-sm" onclick="toggleHint()">💡 提示</button>
+          <button class="btn btn-sm" onclick="toggleSolution()">✓ 答案</button>
+        </div>
+        <div class="hint-box" id="hintBox"></div>
+        <div class="solution-box" id="solutionBox"><pre id="solutionCode"></pre></div>
+      </div>
+      <div class="code-editor-area">
+        <div class="editor-container"><textarea id="codeEditor" spellcheck="false" placeholder="在这里编写代码..."></textarea></div>
+        <div class="editor-toolbar">
+          <div class="editor-toolbar-left">
+            <button class="btn btn-success btn-sm" onclick="runCode()">▶ 运行</button>
+            <button class="btn btn-sm" onclick="resetCode()">↺ 重置</button>
+          </div>
+          <button class="btn btn-sm" onclick="copyCode()">📋 复制</button>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-header">⌨ 终端输出</div>
+        <div class="terminal-output" id="terminalOutput">$ 点击"运行"执行代码...</div>
+      </div>
+    </div>
+    <div id="notesTab" style="display:none;flex:1;flex-direction:column;min-height:0">
+      <div class="notes-header">
+        <h4>📝 本课笔记</h4>
+        <button class="btn btn-sm" onclick="downloadNotes()">⬇ 下载笔记</button>
+      </div>
+      <div class="notes-list" id="notesList"></div>
+      <div class="add-note-area">
+        <textarea id="newNoteContent" placeholder="写下你的学习笔记..."></textarea>
+        <button class="btn btn-primary add-note-btn" onclick="addNote()">+ 添加笔记</button>
+      </div>
+    </div>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
